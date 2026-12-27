@@ -1,11 +1,15 @@
 package main
 
 import (
-	"fmt"
+	"project-cli-clothing/database"
 
 	_ "github.com/go-sql-driver/mysql"
 )
 
 func main() {
-	fmt.Println("tes saja!")
+	db, err := database.LoadDB()
+	if err != nil {
+		return
+	}
+	defer db.Close()
 }
