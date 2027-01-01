@@ -1,40 +1,59 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
-	"project-cli-clothing/database"
+	"os"
+	"strings"
 
-	_ "github.com/go-sql-driver/mysql"
+	"project-cli-clothing/database"
+	"project-cli-clothing/handler"
 )
 
+// main merupakan titik masuk aplikasi CLI toko pakaian sesuai alur flowchart.
+// Cara menjalankan di PowerShell: go run main.go (dari folder cli/) atau go run cli/main.go (dari root proyek).
 func main() {
-	db, err := database.LoadDB()
+	db, err := database.ConnectDB()
 	if err != nil {
-		fmt.Println(err.Error())
+		fmt.Printf("Koneksi Error: %v\n", err)
 		return
 	}
 	defer db.Close()
 
-	//Select Data
-	rows, err := db.Query("Select * from users")
-	if err != nil || rows.Err() != nil{
-		fmt.Println(err.Error())
-		return
-	}
+	fmt.Println("Terhubung ke database db_cli_clothing.")
+	reader := bufio.NewReader(os.Stdin)
 
-	defer rows.Close()
+	for {
+		fmt.Println("\n=== CLI CLOTHING ===")
+		fmt.Println("1. Login")
+		fmt.Println("2. Register")
+		fmt.Print("Pilih menu: ")
 
-	for rows.Next() {
-		var (
-			user_id                                         int
-			user_name, user_email, user_password, user_role, user_created_at string
-		)
+		pilihan, _ := reader.ReadString('\n')
+		pilihan = strings.TrimSpace(pilihan)
 
-		err = rows.Scan(&user_id, &user_name, &user_email, &user_password, &user_role, &user_created_at)
-		if err != nil {
-			fmt.Println(err.Error())
+		switch pilihan {
+		case "1":
+			user, err := handler.Login(db, reader)
+			if err != nil {
+				fmt.Printf("Kredensial tidak valid: %v\n", err)
+				continue
+			}
+
+			fmt.Printf("Login berhasil. Selamat datang, %v (role: %v)\n", user.Name, user.Role)
+			if user.Role == "admin" {
+				handler.AdminMenu(db, reader, user)
+			} else {
+				handler.CustomerMenu(db, reader, user)
+			}
+			// Sesuai flowchart: Logout langsung menuju End.
 			return
+		case "2":
+			if err := handler.Register(db, reader); err != nil {
+				fmt.Printf("Register gagal: %v\n", err)
+			}
+		default:
+			fmt.Println("Pilihan tidak valid.")
 		}
-		fmt.Println(user_id, user_name, user_email, user_password, user_role)
 	}
 }

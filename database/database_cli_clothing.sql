@@ -1,9 +1,7 @@
-/*
-SQLyog Ultimate v11.11 (64 bit)
-MySQL - 5.5.5-10.4.32-MariaDB : Database - db_cli_clothing
-*********************************************************************
-*/
 
+-- SQLyog Ultimate v11.11 (64 bit)
+-- MySQL - 5.5.5-10.4.32-MariaDB : Database - db_cli_clothing
+-- *********************************************************************
 
 /*!40101 SET NAMES utf8 */;
 
@@ -17,7 +15,7 @@ CREATE DATABASE /*!32312 IF NOT EXISTS*/`db_cli_clothing` /*!40100 DEFAULT CHARA
 
 USE `db_cli_clothing`;
 
-/*Table structure for table `products` */
+-- Table structure for table `products`
 
 DROP TABLE IF EXISTS `products`;
 
@@ -32,9 +30,9 @@ CREATE TABLE `products` (
   PRIMARY KEY (`product_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-/*Data for the table `products` */
+-- Data for the table `products`
 
-/*Table structure for table `transaction_details` */
+-- Table structure for table `transaction_details`
 
 DROP TABLE IF EXISTS `transaction_details`;
 
@@ -51,9 +49,9 @@ CREATE TABLE `transaction_details` (
   CONSTRAINT `fk_transaction` FOREIGN KEY (`detail_transaction_id`) REFERENCES `transactions` (`transaction_id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-/*Data for the table `transaction_details` */
+-- Data for the table `transaction_details`
 
-/*Table structure for table `transactions` */
+-- Table structure for table `transactions`
 
 DROP TABLE IF EXISTS `transactions`;
 
@@ -67,9 +65,9 @@ CREATE TABLE `transactions` (
   CONSTRAINT `fk_user` FOREIGN KEY (`transaction_user_id`) REFERENCES `users` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-/*Data for the table `transactions` */
+-- Data for the table `transactions`
 
-/*Table structure for table `users` */
+-- Table structure for table `users`
 
 DROP TABLE IF EXISTS `users`;
 
@@ -84,9 +82,9 @@ CREATE TABLE `users` (
   UNIQUE KEY `user_email` (`user_email`)
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-/*Data for the table `users` */
+-- Data for the table `users`
 
-insert  into `users`(`user_id`,`user_name`,`user_email`,`user_password`,`user_role`,`user_created_at`) values (1,'Ahmad Zaki','zaki@gmail.com','123456789','admin','2026-12-27 16:08:15'),(2,'Nikolas','nikolas@gmail.com','123456789','admin','2026-12-27 16:08:15');
+insert into `users`(`user_id`,`user_name`,`user_email`,`user_password`,`user_role`,`user_created_at`) values (1,'Ahmad Zaki','zaki@gmail.com','123456789','admin','2026-12-27 16:08:15'),(2,'Nikolas','nikolas@gmail.com','123456789','admin','2026-12-27 16:08:15');
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
 /*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
